@@ -18,6 +18,12 @@ div.content .table-wrapper > table {
   margin-right: auto;
 }
 
+/* Separate paragraphs inside definition-list descriptions. */
+div.content dl > dd > p {
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+
 /*
  * Cells never wrap by default, so line breaks are fully under your control:
  * insert <br> where a break is wanted.
