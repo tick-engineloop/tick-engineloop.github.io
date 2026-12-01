@@ -85,10 +85,10 @@ cmake [<options>] <path-to-source | path-to-existing-build>
 
   | 构建类型             | 编译选项               | 适用场景
   | ---                 | ---                   | ---
-  | `Debug`             | `-g`                  | 开发调试阶段，需要断点和变量查看
-  | `Release`           | `-O2 -DNDEBUG`        | 生产发布，追求运行速度
-  | `RelWithDebInfo`    | `-O2 -g`              | 需要性能分析或调试优化的发布版本
-  | `MinSizeRel`        | `-Os`                 | 嵌入式或对体积敏感的场景
+  | `Debug`             | `-g`                  | 开发调试阶段，无优化、包含完整调试信息和断言
+  | `Release`           | `-O3 -DNDEBUG`        | 生产发布阶段，追求运行速度，强优化
+  | `RelWithDebInfo`    | `-O2 -g -DNDEBUG`     | 版本发布前，性能分析及调试优化
+  | `MinSizeRel`        | `-Os -DNDEBUG`        | 优先压缩二进制体积，可能牺牲部分运行速度，适合移动端、嵌入式等体积敏感的场景
 
   对于基于 Makefile 的生成器，在运行 CMake 时只能激活一个配置，并使用 `CMAKE_BUILD_TYPE` 变量指定。如果变量为空，则不会向构建添加任何标志。要构建调试和发布树，用户应使用 CMake 的源外构建功能创建多个构建目录，并将 `CMAKE_BUILD_TYPE` 设置为每个构建所需的选项。例如：
 
