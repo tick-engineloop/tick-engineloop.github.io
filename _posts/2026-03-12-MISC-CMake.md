@@ -81,14 +81,18 @@ cmake [<options>] <path-to-source | path-to-existing-build>
 : 指定构建目录，CMake 将在此目录中输出生成的构建系统的文件，以及在运行构建系统时产生的缓存文件。如果未指定，则默认为当前工作目录。
 
 `-D <var=value>`
-: 创建或更新一个 CMake 缓存项。<br><br>例如向 CMake 指定编译器，若需使用特定编译器，可在首次配置时通过 `CMAKE_C_COMPILER`、`CMAKE_CXX_COMPILER` 指定，或使用 `CC`、`CXX` 环境变量。`CFLAGS`、`CXXFLAGS` 和 `LDFLAGS` 可用于初始化相应的编译或链接标志。编译器选择会记录在构建目录的缓存中；更换编译器时，建议使用新的构建目录。<br><br>又例如向 CMake 指定构建配置。构建配置允许以调试、优化等不同的方式构建项目。默认情况下，CMake 支持 `Debug`、`Release`、`MinSizeRel` 和 `RelWithDebInfo` 配置。`Debug` 是启用基本的调试标志。`Release` 是启用基本的优化标志。`MinSizeRel` 具有生成最小目标代码的标志，但不一定是速度最快的代码。`RelWithDebInfo` 构建具有调试信息的优化版本。
+: 创建或更新一个 CMake 缓存项。
 
-  | 构建类型             | 编译选项               | 适用场景
+  例如向 CMake 指定编译器，若需使用特定编译器，可在首次配置时通过 `CMAKE_C_COMPILER`、`CMAKE_CXX_COMPILER` 指定，或使用 `CC`、`CXX` 环境变量。`CFLAGS`、`CXXFLAGS` 和 `LDFLAGS` 可用于初始化相应的编译或链接标志。编译器选择会记录在构建目录的缓存中；更换编译器时，建议使用新的构建目录。
+  
+  又例如向 CMake 指定构建配置。构建配置决定编译器在编译和链接时应采用哪些标志。CMake 提供了 `Debug`、`Release`、`MinSizeRel` 和 `RelWithDebInfo` 四个常用配置：`Debug` 通常不进行优化并保留调试信息；`Release` 通常进行优化、不保留调试信息并禁用断言；`MinSizeRel` 以减小目标文件或可执行文件体积为主要目标；`RelWithDebInfo` 在优化的同时保留调试信息。
+
+  | 构建类型             | GCC/Clang 对应编译选项 | 构建特征与适用场景
   | ---                 | ---                   | ---
-  | `Debug`             | `-g`                  | 开发调试阶段，无优化、包含完整调试信息和断言
-  | `Release`           | `-O3 -DNDEBUG`        | 生产发布阶段，追求运行速度，强优化
+  | `Debug`             | `-O0 -g`              | 开发调试阶段，无优化、包含完整调试信息和断言
+  | `Release`           | `-O3 -DNDEBUG`        | 生产发布阶段，强优化，追求极致的运行速度
   | `RelWithDebInfo`    | `-O2 -g -DNDEBUG`     | 版本发布前，性能分析及调试优化
-  | `MinSizeRel`        | `-Os -DNDEBUG`        | 优先压缩二进制体积，可能牺牲部分运行速度，适合移动端、嵌入式等体积敏感的场景
+  | `MinSizeRel`        | `-Os -DNDEBUG`        | 优先压缩二进制体积，可能牺牲部分运行速度，<br>适合嵌入式等体积敏感的场景
 
   对于基于 Makefile 的生成器，在运行 CMake 时只能激活一个配置，并使用 `CMAKE_BUILD_TYPE` 变量指定。如果变量为空，则不会向构建添加任何标志。要构建调试和发布树，用户应使用 CMake 的源外构建功能创建多个构建目录，并将 `CMAKE_BUILD_TYPE` 设置为每个构建所需的选项。例如：
 
