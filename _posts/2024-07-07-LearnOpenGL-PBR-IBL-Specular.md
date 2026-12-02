@@ -210,9 +210,9 @@ This is in essence what importance sampling is about: generate sample vectors in
 
 ### A low-discrepancy sequence
 
-In this chapter we'll pre-compute the specular portion of the indirect reflectance equation using importance sampling given a random low-discrepancy sequence based on the Quasi-Monte Carlo method. The sequence we'll be using is known as the Hammersley Sequence as carefully described by [Holger Dammertz](http://holger.dammertz.org/stuff/notes_HammersleyOnHemisphere.html). The Hammersley sequence is based on the Van Der Corput sequence which mirrors a decimal binary representation around its decimal point.
+In this chapter we'll pre-compute the specular portion of the indirect reflectance equation using importance sampling given a random low-discrepancy sequence based on the Quasi-Monte Carlo method. The sequence we'll be using is known as the Hammersley Sequence as carefully described by [Holger Dammertz](https://holger.dammertz.org/stuff/notes_HammersleyOnHemisphere.html). The Hammersley sequence is based on the Van Der Corput sequence which mirrors a decimal binary representation around its decimal point.
 
-本章我们将基于准蒙特卡洛方法、使用低差异序列，通过重要性采样预计算间接反射方程的镜面反射部分。所用序列是 **Hammersley 序列**，其详细说明可参见 [Holger Dammertz](http://holger.dammertz.org/stuff/notes_HammersleyOnHemisphere.html) 的文章。Hammersley 序列建立在 Van Der Corput 序列之上——后者把整数的二进制表示以小数点为轴做镜像翻转（radical inverse），得到一个分布在 $[0,1)$ 内的小数。
+本章我们将基于准蒙特卡洛方法、使用低差异序列，通过重要性采样预计算间接反射方程的镜面反射部分。所用序列是 **Hammersley 序列**，其详细说明可参见 [Holger Dammertz](https://holger.dammertz.org/stuff/notes_HammersleyOnHemisphere.html) 的文章。Hammersley 序列建立在 Van Der Corput 序列之上——后者把整数的二进制表示以小数点为轴做镜像翻转（radical inverse），得到一个分布在 $[0,1)$ 内的小数。
 
 Given some neat bit tricks, we can quite efficiently generate the Van Der Corput sequence in a shader program which we'll use to get a Hammersley sequence sample $i$ over `N` total samples:
 
@@ -810,15 +810,15 @@ Now, running this exact code on the series of spheres that differ by their rough
 
 ![Result](/assets/img/post/LearnOpenGL-PBR-IBL-Specular-Result.png)
 
-We could even go wild, and use some cool textured [PBR materials](http://freepbr.com):
+We could even go wild, and use some cool textured [PBR materials](https://freepbr.com):
 
-我们甚至可以更进一步，使用一些效果酷炫的带纹理 [PBR 材质](http://freepbr.com)：
+我们甚至可以更进一步，使用一些效果酷炫的带纹理 [PBR 材质](https://freepbr.com)：
 
 ![Result Textured](/assets/img/post/LearnOpenGL-PBR-IBL-Specular-ResultTextured.png)
 
-Or load [this awesome free 3D PBR model](http://artisaverb.info/PBT.html) by Andrew Maximov:
+Or load [this awesome free 3D PBR model](https://artisaverb.info/PBT.html) by Andrew Maximov:
 
-或者加载 [这个由 Andrew Maximov 提供的免费 3D PBR 模型](http://artisaverb.info/PBT.html)：
+或者加载 [这个由 Andrew Maximov 提供的免费 3D PBR 模型](https://artisaverb.info/PBT.html)：
 
 ![Result Model](/assets/img/post/LearnOpenGL-PBR-IBL-Specular-ResultModel.png)
 
@@ -854,9 +854,9 @@ One point we've skipped over is pre-computed cubemaps as reflection probes: cube
 
 > * [Specular IBL - LearnOpenGL](https://learnopengl.com/PBR/IBL/Specular-IBL)
 >
-> * [Real Shading in Unreal Engine 4](http://blog.selfshadow.com/publications/s2013-shading-course/karis/s2013_pbs_epic_notes_v2.pdf)
+> * [Real Shading in Unreal Engine 4](https://blog.selfshadow.com/publications/s2013-shading-course/karis/s2013_pbs_epic_notes_v2.pdf)
 >
-> * [Physically Based Shading and Image Based Lighting](http://www.trentreed.net/blog/physically-based-shading-and-image-based-lighting/)
+> * [Physically Based Shading and Image Based Lighting](https://www.trentreed.net/blog/physically-based-shading-and-image-based-lighting/)
 >
 > * [Image Based Lighting](https://chetanjags.wordpress.com/2015/08/26/image-based-lighting/)
 >
@@ -866,5 +866,5 @@ One point we've skipped over is pre-computed cubemaps as reflection probes: cube
 >
 > * [Implementation Notes: Runtime Environment Map Filtering for Image Based Lighting](https://placeholderart.wordpress.com/2015/07/28/implementation-notes-runtime-environment-map-filtering-for-image-based-lighting/)
 >
-> * [Hammersley Notes (Holger Dammertz)](http://holger.dammertz.org/stuff/notes_HammersleyOnHemisphere.html)
+> * [Hammersley Notes (Holger Dammertz)](https://holger.dammertz.org/stuff/notes_HammersleyOnHemisphere.html)
 >
