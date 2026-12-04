@@ -194,8 +194,9 @@ div.content blockquote.hover-card > :last-child {
   margin-bottom: 0;
 }
 
-div.content blockquote.hover-card:hover,
-div.content blockquote.hover-card:focus-within {
+html:not(.tracks-card-pointer) div.content blockquote.hover-card:hover,
+div.content blockquote.hover-card:focus-within,
+div.content blockquote.hover-card.is-pointer-active {
   z-index: 1;
   transform: translateY(-2px);
   box-shadow: 0 8px 20px var(--hover-card-shadow);
@@ -206,8 +207,9 @@ div.content blockquote.hover-card:focus-within {
     transition: none;
   }
 
-  div.content blockquote.hover-card:hover,
-  div.content blockquote.hover-card:focus-within {
+  html:not(.tracks-card-pointer) div.content blockquote.hover-card:hover,
+  div.content blockquote.hover-card:focus-within,
+  div.content blockquote.hover-card.is-pointer-active {
     transform: none;
   }
 }
@@ -293,8 +295,9 @@ div.content blockquote.hover-card--link::after {
   transition: transform 0.3s cubic-bezier(0.6, 0.4, 0, 1);
 }
 
-div.content blockquote.hover-card--link:hover::after,
-div.content blockquote.hover-card--link:focus-within::after {
+html:not(.tracks-card-pointer) div.content blockquote.hover-card--link:hover::after,
+div.content blockquote.hover-card--link:focus-within::after,
+div.content blockquote.hover-card--link.is-pointer-active::after {
   transform: translateX(10px);
 }
 
@@ -398,13 +401,28 @@ html[data-bs-theme='dark'] div.content blockquote.hover-card--coolors {
   }
 }
 
-div.content blockquote.hover-card--coolors:hover,
-div.content blockquote.hover-card--coolors:focus-within {
+html:not(.tracks-card-pointer) div.content blockquote.hover-card--coolors:hover,
+div.content blockquote.hover-card--coolors:focus-within,
+div.content blockquote.hover-card--coolors.is-pointer-active {
   z-index: 1;
+  will-change: transform, background-color, color, box-shadow;
   transform: scale(1.02);
   background: var(--coolors-card-hover-bg);
   color: #fff;
   box-shadow: 0 12px 28px var(--coolors-card-shadow);
+}
+
+div.content blockquote.hover-card.is-pointer-exiting,
+div.content blockquote.hover-card--coolors.is-pointer-exiting {
+  transition-duration: 0.18s;
+}
+
+div.content blockquote.hover-card--coolors.is-pointer-exiting {
+  will-change: transform, background-color, color, box-shadow;
+}
+
+div.content blockquote.hover-card--link.is-pointer-exiting::after {
+  transition-duration: 0.18s;
 }
 
 div.content blockquote.hover-card--coolors:active {
@@ -429,6 +447,7 @@ div.content blockquote.hover-card--coolors:active {
 
   div.content blockquote.hover-card--coolors:hover,
   div.content blockquote.hover-card--coolors:focus-within,
+  div.content blockquote.hover-card--coolors.is-pointer-active,
   div.content blockquote.hover-card--coolors:active {
     transform: none;
   }
