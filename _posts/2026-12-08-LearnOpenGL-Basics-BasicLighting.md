@@ -471,4 +471,4 @@ _在顶点着色器中计算光照时，立方体表面会出现明显的插值�
 >
 > * [Basic Lighting --- LearnOpenGL](https://learnopengl.com/Lighting/Basic-Lighting)
 > * [Advanced Lighting --- LearnOpenGL](https://learnopengl.com/Advanced-Lighting/Advanced-Lighting)
-> * [The Normal Matrix --- Lighthouse3D](http://www.lighthouse3d.com/tutorials/glsl-tutorial/the-normal-matrix/)
+> * [The Normal Matrix --- Lighthouse3D](https://www.lighthouse3d.com/tutorials/glsl-tutorial/the-normal-matrix/)
