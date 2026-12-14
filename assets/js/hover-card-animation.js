@@ -142,10 +142,11 @@
 
     card.classList.remove(EXITING_CLASS);
     card.classList.add(ACTIVE_CLASS);
-    const record = { card, ready: false };
+    const record = { card, ready: false, timer: null };
     activeRecords.set(card, record);
     activationOrder.push(record);
-    window.setTimeout(() => {
+    record.timer = window.setTimeout(() => {
+      record.timer = null;
       record.ready = true;
       flushReleases();
     }, RELEASE_DELAY);
@@ -216,6 +217,35 @@
     }
   }
 
+  function resetAnimations() {
+    pendingActivations.forEach((timer) => window.clearTimeout(timer));
+    pendingActivations.clear();
+    activeRecords.forEach((record) => {
+      if (record.timer !== null) {
+        window.clearTimeout(record.timer);
+      }
+    });
+    activeRecords.clear();
+    activationOrder.length = 0;
+    exitClassTimers.forEach((timer) => window.clearTimeout(timer));
+    exitClassTimers.clear();
+    if (exitTimer !== null) {
+      window.clearTimeout(exitTimer);
+      exitTimer = null;
+    }
+
+    document.querySelectorAll(CARD_SELECTOR).forEach((card) => {
+      card.classList.remove(ACTIVE_CLASS, EXITING_CLASS);
+    });
+
+    pointerPosition = null;
+    currentCard = null;
+    lastScroll = { x: window.scrollX, y: window.scrollY };
+    lastScrollAt = performance.now();
+    lastPointerMoveAt = null;
+    nextActivationAt = 0;
+  }
+
   document.addEventListener(
     'pointermove',
     (event) => {
@@ -284,5 +314,12 @@
   window.addEventListener('blur', () => {
     pointerPosition = null;
     updateCurrentCard(null);
+  });
+
+  window.addEventListener('pagehide', resetAnimations);
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) {
+      resetAnimations();
+    }
   });
 })();
