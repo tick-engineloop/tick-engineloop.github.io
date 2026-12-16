@@ -195,7 +195,7 @@ div.content blockquote.hover-card > :last-child {
 }
 
 html:not(.tracks-card-pointer) div.content blockquote.hover-card:hover,
-div.content blockquote.hover-card:focus-within,
+div.content blockquote.hover-card:has(:focus-visible),
 div.content blockquote.hover-card.is-pointer-active {
   z-index: 1;
   transform: translateY(-2px);
@@ -208,7 +208,7 @@ div.content blockquote.hover-card.is-pointer-active {
   }
 
   html:not(.tracks-card-pointer) div.content blockquote.hover-card:hover,
-  div.content blockquote.hover-card:focus-within,
+  div.content blockquote.hover-card:has(:focus-visible),
   div.content blockquote.hover-card.is-pointer-active {
     transform: none;
   }
@@ -296,7 +296,7 @@ div.content blockquote.hover-card--link::after {
 }
 
 html:not(.tracks-card-pointer) div.content blockquote.hover-card--link:hover::after,
-div.content blockquote.hover-card--link:focus-within::after,
+div.content blockquote.hover-card--link:has(:focus-visible)::after,
 div.content blockquote.hover-card--link.is-pointer-active::after {
   transform: translateX(10px);
 }
@@ -402,7 +402,7 @@ html[data-bs-theme='dark'] div.content blockquote.hover-card--coolors {
 }
 
 html:not(.tracks-card-pointer) div.content blockquote.hover-card--coolors:hover,
-div.content blockquote.hover-card--coolors:focus-within,
+div.content blockquote.hover-card--coolors:has(:focus-visible),
 div.content blockquote.hover-card--coolors.is-pointer-active {
   z-index: 1;
   will-change: transform, background-color, color, box-shadow;
@@ -452,7 +452,7 @@ div.content blockquote.hover-card--coolors:active {
   }
 
   div.content blockquote.hover-card--coolors:hover,
-  div.content blockquote.hover-card--coolors:focus-within,
+  div.content blockquote.hover-card--coolors:has(:focus-visible),
   div.content blockquote.hover-card--coolors.is-pointer-active,
   div.content blockquote.hover-card--coolors:active {
     transform: none;
