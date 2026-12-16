@@ -4,6 +4,7 @@
   const CARD_SELECTOR = 'div.content blockquote.hover-card';
   const ACTIVE_CLASS = 'is-pointer-active';
   const EXITING_CLASS = 'is-pointer-exiting';
+  const POINTER_LAYER_CLASS = 'has-pointer-layer';
   const RELEASE_DELAY = 340;
   const ENTRY_STAGGER = {
     slow: 28,
@@ -141,6 +142,12 @@
     }
 
     card.classList.remove(EXITING_CLASS);
+    if (
+      card === currentCard &&
+      card.classList.contains('hover-card--coolors')
+    ) {
+      card.classList.add(POINTER_LAYER_CLASS);
+    }
     card.classList.add(ACTIVE_CLASS);
     const record = { card, ready: false, timer: null };
     activeRecords.set(card, record);
@@ -235,7 +242,7 @@
     }
 
     document.querySelectorAll(CARD_SELECTOR).forEach((card) => {
-      card.classList.remove(ACTIVE_CLASS, EXITING_CLASS);
+      card.classList.remove(ACTIVE_CLASS, EXITING_CLASS, POINTER_LAYER_CLASS);
     });
 
     pointerPosition = null;

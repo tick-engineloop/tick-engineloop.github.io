@@ -412,6 +412,12 @@ div.content blockquote.hover-card--coolors.is-pointer-active {
   box-shadow: 0 12px 28px var(--coolors-card-shadow);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  div.content blockquote.hover-card--coolors.has-pointer-layer {
+    will-change: transform;
+  }
+}
+
 div.content blockquote.hover-card.is-pointer-exiting,
 div.content blockquote.hover-card--coolors.is-pointer-exiting {
   transition-duration: 0.18s;
