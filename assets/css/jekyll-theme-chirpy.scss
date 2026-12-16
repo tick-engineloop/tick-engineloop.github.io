@@ -416,6 +416,12 @@ div.content blockquote.hover-card--coolors.is-pointer-active {
   div.content blockquote.hover-card--coolors.has-pointer-layer {
     will-change: transform;
   }
+
+  div.content
+    blockquote.hover-card--coolors.has-pointer-layer
+    > p:nth-child(3) {
+    will-change: transform;
+  }
 }
 
 div.content blockquote.hover-card.is-pointer-exiting,
