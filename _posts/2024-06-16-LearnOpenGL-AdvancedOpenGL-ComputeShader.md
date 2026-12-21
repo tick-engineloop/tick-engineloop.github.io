@@ -138,7 +138,18 @@ nint atomicMin(inout nint mem, nint data)
 将 data 与 mem 中的内容进行原子比较，然后将最小值写入 mem，并返回比较前 mem 中的原始内容。
 
 ## References
+
+> Compute Shader - Khronos Group OpenGL Wiki
 >
-> * [Compute Shader](https://www.khronos.org/opengl/wiki/Compute_Shader)
+> <https://www.khronos.org/opengl/wiki/Compute_Shader>
+{: .hover-card .hover-card--link }
+
+> glDispatchCompute - Khronos OpenGL® and OpenGL® ES Reference Pages
 >
-> * [glDispatchCompute](https://registry.khronos.org/OpenGL-Refpages/gl4/html/glDispatchCompute.xhtml)
+> <https://registry.khronos.org/OpenGL-Refpages/gl4/html/glDispatchCompute.xhtml>
+{: .hover-card .hover-card--link }
+
+> Compute Shader - Vulkan Tutorial
+>
+> <https://vulkan-tutorial.com/Compute_Shader>
+{: .hover-card .hover-card--link }
