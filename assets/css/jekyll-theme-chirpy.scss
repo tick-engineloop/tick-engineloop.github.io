@@ -39,57 +39,51 @@ div.content .table-wrapper > table.table-wrap tbody tr td {
 /* ---------- Closed (boxed) table ---------- */
 
 /* Table-only palette, mirroring the theme's light/dark switch. */
-html {
-  @media (prefers-color-scheme: light) {
-    &:not([data-mode]),
-    &[data-mode='light'] {
-      --tbl-line-color: #e6e6e6;
-      --tbl-head-bg: #f7f7f7;
-      --tbl-stripe-bg: #fafafa;
-    }
-
-    &[data-mode='dark'] {
-      --tbl-line-color: #38393c;
-      --tbl-head-bg: #2a2a2d;
-      --tbl-stripe-bg: #232326;
-    }
-  }
-
-  @media (prefers-color-scheme: dark) {
-    &:not([data-mode]),
-    &[data-mode='dark'] {
-      --tbl-line-color: #38393c;
-      --tbl-head-bg: #2a2a2d;
-      --tbl-stripe-bg: #232326;
-    }
-
-    &[data-mode='light'] {
-      --tbl-line-color: #e6e6e6;
-      --tbl-head-bg: #f7f7f7;
-      --tbl-stripe-bg: #fafafa;
-    }
-  }
-}
-
-/* Hover-card palette: support both legacy data-mode and Chirpy 7.2+ data-bs-theme. */
-html[data-mode='light'],
 html[data-bs-theme='light'] {
+  --tbl-line-color: #e6e6e6;
+  --tbl-head-bg: #f7f7f7;
+  --tbl-stripe-bg: #fafafa;
   --hover-card-border: #e5e7eb;
   --hover-card-bg-from: #f8fafc;
   --hover-card-bg-to: #f1f5f9;
   --hover-card-shadow: rgba(0, 0, 0, 0.08);
 }
 
-html[data-mode='dark'],
 html[data-bs-theme='dark'] {
+  --tbl-line-color: #38393c;
+  --tbl-head-bg: #2a2a2d;
+  --tbl-stripe-bg: #232326;
   --hover-card-border: #34353a;
   --hover-card-bg-from: #232326;
   --hover-card-bg-to: #1e1e21;
   --hover-card-shadow: rgba(0, 0, 0, 0.55);
 }
 
+html[data-mode='dark']:not([data-bs-theme]) {
+  --tbl-line-color: #38393c;
+  --tbl-head-bg: #2a2a2d;
+  --tbl-stripe-bg: #232326;
+  --hover-card-border: #34353a;
+  --hover-card-bg-from: #232326;
+  --hover-card-bg-to: #1e1e21;
+  --hover-card-shadow: rgba(0, 0, 0, 0.55);
+}
+
+html[data-mode='light']:not([data-bs-theme]) {
+  --tbl-line-color: #e6e6e6;
+  --tbl-head-bg: #f7f7f7;
+  --tbl-stripe-bg: #fafafa;
+  --hover-card-border: #e5e7eb;
+  --hover-card-bg-from: #f8fafc;
+  --hover-card-bg-to: #f1f5f9;
+  --hover-card-shadow: rgba(0, 0, 0, 0.08);
+}
+
 @media (prefers-color-scheme: light) {
   html:not([data-mode]):not([data-bs-theme]) {
+    --tbl-line-color: #e6e6e6;
+    --tbl-head-bg: #f7f7f7;
+    --tbl-stripe-bg: #fafafa;
     --hover-card-border: #e5e7eb;
     --hover-card-bg-from: #f8fafc;
     --hover-card-bg-to: #f1f5f9;
@@ -99,6 +93,9 @@ html[data-bs-theme='dark'] {
 
 @media (prefers-color-scheme: dark) {
   html:not([data-mode]):not([data-bs-theme]) {
+    --tbl-line-color: #38393c;
+    --tbl-head-bg: #2a2a2d;
+    --tbl-stripe-bg: #232326;
     --hover-card-border: #34353a;
     --hover-card-bg-from: #232326;
     --hover-card-bg-to: #1e1e21;
