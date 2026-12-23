@@ -603,8 +603,8 @@ add_executable(hello world.c)
 | [`cmake_pkg_config`](https://cmake.com.cn/cmake/help/latest/command/cmake_pkg_config.html) | 处理 pkg-config 格式的包文件
 | [`configure_file`](https://cmake.com.cn/cmake/help/latest/command/configure_file.html) | 将文件复制到另一个位置并修改其内容
 | [`block`](https://cmake.com.cn/cmake/help/latest/command/block.html) / [`endblock`](https://cmake.com.cn/cmake/help/latest/command/endblock.html) | 在一个专用的变量和/或策略作用域内执行一组命令
-| [`break`](https://cmake.com.cn/cmake/help/latest/command/break.html) | 从外层的 foreach 或 while 循环中跳出
-| [`continue`](https://cmake.com.cn/cmake/help/latest/command/continue.html) | 继续执行外层 foreach 或 while 循环的顶部
+| [`break`](https://cmake.com.cn/cmake/help/latest/command/break.html) | 从外层的 [`foreach`](https://cmake.com.cn/cmake/help/latest/command/foreach.html) 或 [`while`](https://cmake.com.cn/cmake/help/latest/command/while.html) 循环中跳出
+| [`continue`](https://cmake.com.cn/cmake/help/latest/command/continue.html) | 继续执行外层 [`foreach`](https://cmake.com.cn/cmake/help/latest/command/foreach.html) 或 [`while`](https://cmake.com.cn/cmake/help/latest/command/while.html) 循环的顶部
 | [`if`](https://cmake.com.cn/cmake/help/latest/command/if.html) / [`elseif`](https://cmake.com.cn/cmake/help/latest/command/elseif.html) / [`else`](https://cmake.com.cn/cmake/help/latest/command/else.html) / [`endif`](https://cmake.com.cn/cmake/help/latest/command/endif.html) | 有条件地执行一组命令
 | [`execute_process`](https://cmake.com.cn/cmake/help/latest/command/execute_process.html) | 执行一个或多个子进程
 | [`file`](https://cmake.com.cn/cmake/help/latest/command/file.html) | 专用于需要访问文件系统的文件和路径操作
@@ -655,7 +655,7 @@ add_executable(hello world.c)
 | [`install`](https://cmake.com.cn/cmake/help/latest/command/install.html) | 指定在安装时运行的规则
 | [`link_directories`](https://cmake.com.cn/cmake/help/latest/command/link_directories.html) | 添加链接器查找库时所使用的目录
 | [`project`](https://cmake.com.cn/cmake/help/latest/command/project.html) | 设置项目名称
-| [`remove_definitions`](https://cmake.com.cn/cmake/help/latest/command/remove_definitions.html) | 移除由 `add_compile_definitions()` 或 `add_definitions()` 添加的编译定义
+| [`remove_definitions`](https://cmake.com.cn/cmake/help/latest/command/remove_definitions.html) | 移除由 [`add_compile_definitions`](https://cmake.com.cn/cmake/help/latest/command/add_compile_definitions.html) 或 [`add_definitions`](https://cmake.com.cn/cmake/help/latest/command/add_definitions.html) 添加的编译定义
 | [`set_source_files_properties`](https://cmake.com.cn/cmake/help/latest/command/set_source_files_properties.html) | 设置源文件的属性
 | [`set_target_properties`](https://cmake.com.cn/cmake/help/latest/command/set_target_properties.html) | 设置目标的属性
 | [`target_compile_definitions`](https://cmake.com.cn/cmake/help/latest/command/target_compile_definitions.html) | 向目标添加编译定义
@@ -676,7 +676,7 @@ add_executable(hello world.c)
 
 <iframe style="display:block;width:100%;max-width:800px;height:400px;margin:0 auto;margin-top:16px;margin-bottom:16px;border:0" src="https://godbolt.org/e?hideEditorToolbars=true#g:!((g:!((g:!((h:codeEditor,i:(filename:'1',fontScale:14,fontUsePx:'0',j:1,lang:cmakescript,selection:(endColumn:14,endLineNumber:7,positionColumn:14,positionLineNumber:7,selectionStartColumn:14,selectionStartLineNumber:7,startColumn:14,startLineNumber:7),source:'macro(MyMacro+MacroArgument)%0A++message(%22$%7BMacroArgument%7D%5Cn%5Ct%5CtFrom+Macro%22)%0Aendmacro()%0A%0Afunction(MyFunc+FuncArgument)%0A++MyMacro(%22$%7BFuncArgument%7D%5Cn%5CtFrom+Function%22)%0Aendfunction()%0A%0AMyFunc(%22From+TopLevel%22)'),l:'5',n:'0',o:'CMakeScript+source+%231',t:'0')),k:100,l:'4',m:50,n:'0',o:'',s:0,t:'0'),(g:!((h:executor,i:(argsPanelShown:'1',compilationPanelShown:'1',compiler:cmake-3_31_5,compilerName:'',compilerOutShown:'1',execArgs:'',execStdin:'',fontScale:14,fontUsePx:'0',j:1,lang:cmakescript,libs:!(),options:'',overrides:!(),runtimeTools:!(),source:1,stdinPanelShown:'1',wrap:'1'),l:'5',n:'0',o:'Executor+cmake+3.31.5+(CMakeScript,+Editor+%231)',t:'0')),header:(),l:'4',m:50,n:'0',o:'',s:0,t:'0')),l:'3',n:'0',o:'',t:'0')),version:4"></iframe>
 
-函数和宏的一个重要区别在于变量作用域。`macro()` 不创建新的变量作用域，其主体在调用处展开执行，因此宏中对普通变量的赋值会影响调用者当前作用域。`function()` 则创建新的变量作用域，函数内对普通变量的赋值默认仅在该函数作用域内可见；若需将变量值传回调用者的父作用域，可使用 `set(<var> <value> PARENT_SCOPE)`，它的工作方式与 `set()` 相同，但仅针对属于调用者上下文的变量。
+函数和宏的一个重要区别在于变量作用域。[`macro()`](https://cmake.com.cn/cmake/help/latest/command/macro.html#command:macro) 不创建新的变量作用域，其主体在调用处展开执行，因此宏中对普通变量的赋值会影响调用者当前作用域。[`function()`](https://cmake.com.cn/cmake/help/latest/command/function.html#command:function) 则创建新的变量作用域，函数内对普通变量的赋值默认仅在该函数作用域内可见；若需将变量值传回调用者的父作用域，可使用 [`set(<var> <value> PARENT_SCOPE)`](https://cmake.com.cn/cmake/help/latest/command/set.html#command:set)，它的工作方式与 [`set()`](https://cmake.com.cn/cmake/help/latest/command/set.html#command:set) 相同，但仅针对属于调用者上下文的变量。
 
 ### 4.5 控制结构
 
@@ -730,7 +730,7 @@ endif()
 : 如果给定名称对应一个可调用的命令、宏或函数，则为真。
 
 `if(TARGET <target-name>)`
-: 如果给定名称对应一个已创建的逻辑目标，则为真。目标须已由 `[`add_executable()`](https://cmake.com.cn/cmake/help/latest/command/add_executable.html#command:add_executable)`、[`add_library()`](https://cmake.com.cn/cmake/help/latest/command/add_library.html#command:add_library) 或 [`add_custom_target()`](https://cmake.com.cn/cmake/help/latest/command/add_custom_target.html) 创建。
+: 如果给定名称对应一个已创建的逻辑目标，则为真。目标须已由 [`add_executable()`](https://cmake.com.cn/cmake/help/latest/command/add_executable.html#command:add_executable)、[`add_library()`](https://cmake.com.cn/cmake/help/latest/command/add_library.html#command:add_library) 或 [`add_custom_target()`](https://cmake.com.cn/cmake/help/latest/command/add_custom_target.html) 创建。
 
 `if(TEST <test-name>)`
 : 如果给定名称对应一个已由 `add_test()` 创建的测试，则为真。
@@ -788,7 +788,7 @@ endif()
 
 CMake 提供 [`foreach()`](https://cmake.com.cn/cmake/help/latest/command/foreach.html#command:foreach) 和 [`while()`](https://cmake.com.cn/cmake/help/latest/command/while.html#command:while) 两种循环结构，分别用于遍历列表项和根据条件重复执行命令。
 
-##### 4.5.2.1 `foreach`
+##### 4.5.2.1 foreach
 
 对列表中的每一项执行一组命令。其格式如下：
 
@@ -816,7 +816,7 @@ endforeach()
 
   <iframe style="display:block;width:100%;max-width:800px;height:400px;margin:0 auto;margin-top:16px;margin-bottom:16px;border:0" src="https://godbolt.org/e?hideEditorToolbars=true#g:!((g:!((g:!((h:codeEditor,i:(filename:'1',fontScale:14,fontUsePx:'0',j:1,lang:cmakescript,selection:(endColumn:11,endLineNumber:1,positionColumn:11,positionLineNumber:1,selectionStartColumn:11,selectionStartLineNumber:1,startColumn:11,startLineNumber:1),source:'set(A+0%3B1)%0Aset(B+2+3)%0Aset(C+%224+5%22)%0Aset(D+6%3B7+8)%0Aset(E+%22%22)%0Aforeach(X+IN+LISTS+A+B+C+D+E)%0A++++message(STATUS+%22X%3D$%7BX%7D%22)%0Aendforeach()'),l:'5',n:'0',o:'CMakeScript+source+%231',t:'0')),k:100,l:'4',m:50,n:'0',o:'',s:0,t:'0'),(g:!((h:executor,i:(argsPanelShown:'1',compilationPanelShown:'1',compiler:cmake-3_31_5,compilerName:'',compilerOutShown:'1',execArgs:'',execStdin:'',fontScale:14,fontUsePx:'0',j:1,lang:cmakescript,libs:!(),options:'',overrides:!(),runtimeTools:!(),source:1,stdinPanelShown:'1',wrap:'1'),l:'5',n:'0',o:'Executor+cmake+3.31.5+(CMakeScript,+Editor+%231)',t:'0')),header:(),l:'4',m:50,n:'0',o:'',s:0,t:'0')),l:'3',n:'0',o:'',t:'0')),version:4"></iframe>
 
-##### 4.5.2.2 `while`
+##### 4.5.2.2 while
 
 只要条件为真，就重复执行一组命令。其格式如下：
 
